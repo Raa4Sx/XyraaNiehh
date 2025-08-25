@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhoXyraa4Sx</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Orbitron', monospace;
+            background-color: #0a0a0a;
+            color: #00ffcc;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+        
+        .glitch {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            color: #00ffcc;
+            letter-spacing: 5px;
+            animation: glitch-skew 1s infinite linear alternate-reverse;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-1 0.5s infinite;
+            color: #ff00ff;
+            z-index: -1;
+        }
+        
+        .glitch::after {
+            animation: glitch-2 0.5s infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+        
+        @keyframes glitch-1 {
+            0%, 14%, 15%, 49%, 50%, 99%, 100% {
+                transform: translate(0);
+            }
+            15%, 49% {
+                transform: translate(-2px, 2px);
+            }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 20%, 21%, 62%, 63%, 99%, 100% {
+                transform: translate(0);
+            }
+            21%, 62% {
+                transform: translate(2px, -2px);
+            }
+        }
+        
+        @keyframes glitch-skew {
+            0%, 100% {
+                transform: skew(0deg);
+            }
+            20% {
+                transform: skew(-2deg);
+            }
+            40% {
+                transform: skew(2deg);
+            }
+            60% {
+                transform: skew(-1deg);
+            }
+            80% {
+                transform: skew(1deg);
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #ff00ff;
+            letter-spacing: 2px;
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .skill-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #00ffcc;
+            border-radius: 10px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .skill-card:hover {
+            transform: rotateY(10deg) rotateX(10deg);
+            box-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc;
+            border-color: #ff00ff;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 204, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            z-index: -1;
+        }
+        
+        .skill-card:hover::before {
+            animation: shine 0.5s ease-in-out;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .skill-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #00ffff;
+        }
+        
+        .skill-description {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+        
+        .skill-progress {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        
+        .skill-progress-bar {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #00ffcc, #ff00ff);
+            animation: progress 2s ease-in-out forwards;
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+        
+        @keyframes progress {
+            to {
+                transform: scaleX(1);
+            }
+        }
+        
+        .about-section {
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #ff00ff;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 204, 0.03),
+                rgba(0, 255, 204, 0.03) 2px,
+                transparent 2px,
+                transparent 4px
+            );
+            z-index: -1;
+        }
+        
+        .about-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff00ff;
+            text-align: center;
+        }
+        
+        .about-text {
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        .typing-text {
+            border-right: 2px solid #00ffcc;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% {
+                border-color: #00ffcc;
+            }
+            51%, 100% {
+                border-color: transparent;
+            }
+        }
+        
+        .contact-section {
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .contact-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #00ffff;
+        }
+        
+        .contact-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #00ffcc;
+            color: #00ffcc;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin: 0 10px;
+        }
+        
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.2), transparent);
+            transition: all 0.5s;
+        }
+        
+        .contact-button:hover::before {
+            left: 100%;
+        }
+        
+        .contact-button:hover {
+            color: #000;
+            box-shadow: 0 0 10px #00ffcc, inset 0 0 10px #00ffcc;
+            background-color: #00ffcc;
+        }
+        
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: rgba(0, 255, 204, 0.7);
+            border-top: 1px solid rgba(0, 255, 204, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .glitch {
+                font-size: 2.5rem;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas class="matrix-bg" id="matrix"></canvas>
+    
+    <div class="container">
+        <header>
+            <h1 class="glitch" data-text="CYBER EXPERT">WHO XYRAA4SX?</h1>
+            <p class="subtitle">Code is my language, digital is my world</p>
+        </header>
+        
+        <section class="skills-container">
+            <div class="skill-card">
+                <div class="skill-icon">🖥️</div>
+                <h2 class="skill-title">HTML Expert</h2>
+                <p class="skill-description">Mastering the structure of the web with semantic HTML5, creating accessible and SEO-friendly websites.</p>
+                <div class="skill-progress">
+                    <div class="skill-progress-bar" style="width: 95%;"></div>
+                </div>
+            </div>
+            
+            <div class="skill-card">
+                <div class="skill-icon">🐍</div>
+                <h2 class="skill-title">Python Expert</h2>
+                <p class="skill-description">Proficient in Python for web development, data analysis, automation, and AI applications.</p>
+                <div class="skill-progress">
+                    <div class="skill-progress-bar" style="width: 90%;"></div>
+                </div>
+            </div>
+            
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <h2 class="skill-title">CSS Expert</h2>
+                <p class="skill-description">Creating stunning visual experiences with modern CSS, animations, and responsive design techniques.</p>
+                <div class="skill-progress">
+                    <div class="skill-progress-bar" style="width: 92%;"></div>
+                </div>
+            </div>
+            
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <h2 class="skill-title">JavaScript Expert</h2>
+                <p class="skill-description">Building interactive web applications with vanilla JS and modern frameworks like React and Vue.</p>
+                <div class="skill-progress">
+                    <div class="skill-progress-bar" style="width: 93%;"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="about-section">
+            <h2 class="about-title">ALL ABOUT XYRA4SX</h2>
+            <p class="about-text typing-text" id="typing-text"></p>
+        </section>
+        
+        <section class="contact-section">
+            <h2 class="contact-title">CONNECT WITH ME</h2>
+            <a href="#" class="contact-button">GitHub</a>
+            <a href="#" class="contact-button">LinkedIn</a>
+            <a href="#" class="contact-button">Contact</a>
+        </section>
+        
+        <footer>
+            <p>&copy; 2025 Xyraa Profile. All rights reserved. @Raa4YouuSx .</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Matrix rain effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+        const matrixArray = matrix.split("");
+        
+        const fontSize = 10;
+        const columns = canvas.width / fontSize;
+        
+        const drops = [];
+        for(let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+        
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00ffcc';
+            ctx.font = fontSize + 'px monospace';
+            
+            for(let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                
+                drops[i]++;
+            }
+        }
+        
+        setInterval(drawMatrix, 35);
+        
+        // Typing effect
+        const text = "I'm a passionate developer with expertise in multiple programming languages and web technologies. My journey in the digital world started with a curiosity about how things work behind the scenes, and it has evolved into a deep understanding of both frontend and backend development. I thrive on solving complex problems and creating elegant solutions that make a difference in the digital landscape. When I'm not coding, you can find me exploring the latest tech trends, contributing to open-source projects, or diving into cybersecurity research.";
+        const typingElement = document.getElementById('typing-text');
+        let index = 0;
+        
+        function typeText() {
+            if(index < text.length) {
+                typingElement.textContent += text.charAt(index);
+                index++;
+                setTimeout(typeText, 30);
+            }
+        }
+        
+        // Start typing effect when page loads
+        window.addEventListener('load', () => {
+            setTimeout(typeText, 1000);
+        });
+        
+        // Resize canvas when window resizes
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // Add interactive hover effect to skill cards
+        const skillCards = document.querySelectorAll('.skill-card');
+        
+        skillCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const angleX = (y - centerY) / 20;
+                const angleY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
